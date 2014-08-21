@@ -1,7 +1,3 @@
----
-layout: index
----
-_updated: 2014-08-21_
 
 # Software
 
