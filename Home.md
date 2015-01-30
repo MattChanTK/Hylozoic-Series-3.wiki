@@ -10,14 +10,15 @@ There are mainly two types of software. The first type of software is the firmwa
  
 ## System Requirements
 
-* Windows OS (tested on Windows 8, but should work on XP, Vista and 7 too)
 * [Python 3.3+](https://www.python.org/downloads/)
 * [PyUSB](https://github.com/walac/pyusb)
-* [libusb-win32](http://sourceforge.net/p/libusb-win32/wiki/Home/)
-* ~~[QT-5](https://qt-project.org/downloads)~~
-* ~~[PySide](https://qt-project.org/wiki/PySide_Binaries_Windows)~~
-* [Arduino IDE](http://www.arduino.cc/en/Main/Software)
-* [Teensyduino add-on](https://www.pjrc.com/teensy/td_download.html)
+* [libusb1.0] (http://www.libusb.org/) - for Unix systems
+* [libusb-win32](http://sourceforge.net/p/libusb-win32/wiki/Home/) - for Windows systems
+* [numpy] (http://www.scipy.org/scipylib/download.html)
+* [matplotlib] (http://matplotlib.org/downloads.html) - for visualization purposes
+* [scikit-learn] (http://scikit-learn.org/stable/install.html) - for running CBLA
+* [Arduino IDE](http://www.arduino.cc/en/Main/Software) - only for programming the Teensy's firmware
+* [Teensyduino add-on](https://www.pjrc.com/teensy/td_download.html) - only for programming the Teensy's firmware
 
   
 ## Python Functional Modules
@@ -85,5 +86,4 @@ Description to be written
 * GUI tool for tuning of parameters
 * List of input and output parameters for the CBLA Test Bed
 * An unit testing script as a behaviours which allows the users to check if the hardware are connected correctly. 
-
 
