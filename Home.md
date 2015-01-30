@@ -5,7 +5,7 @@
 The software for the CBLA Test Bed was written to enable both reliable local functions and complex inter-node functions.
 The main microcontroller used in the current version of the CBLA Test Bed is Teensy 3.1. All Teensy devices are connected to computer through USB connection. The computer is acting as a master node and the Teensy are acting as slave nodes. The main function of the computer is to enable complex behaviours that requires co-ordinations of multiple Teensy slave nodes. 
 
-There are mainly two types of software. The first type of software is the firmware. They are the software that get uploaded onto the Teensy. They are written in Arduino and compiled using Teensyduino. They perform low-level and local functions. These functions should continue to function even if the connection to the computer is severed. The firmware is mainly responsible for routines that require high update rates, such as controlling the timing pattern of the brightness of an LED. The second type of software is the Python script. They perform high-level functions such as coordinating all Teensy devices connected to the computer, controlling Teensy devices from the computer, and displaying sensor readings. To run those Python scripts, the software packages listed under _System Requirements_ must be installed and set up appropriately. 
+There are mainly two types of software. The first type of software is the firmware. They are the software that get uploaded onto the Teensy. They are written in Arduino and C++ and compiled using the compiler bundled with the Teensyduino add-on. They perform low-level and local functions. These functions should continue to function even if the connection to the computer is severed. The firmware is mainly responsible for routines that require high update rates, such as controlling the timing pattern of the brightness of an LED. The second type of software is the Python script. They perform high-level functions such as coordinating all Teensy devices connected to the computer, controlling Teensy devices from the computer, and displaying sensor readings. To run those Python scripts, the software packages listed under _System Requirements_ must be installed and set up appropriately. 
 
  
 ## System Requirements
@@ -20,7 +20,23 @@ There are mainly two types of software. The first type of software is the firmwa
 * [Arduino IDE](http://www.arduino.cc/en/Main/Software) - only for programming the Teensy's firmware
 * [Teensyduino add-on](https://www.pjrc.com/teensy/td_download.html) - only for programming the Teensy's firmware
 
-  
+
+## Documentations
+
+Software Architecture
+
+PC-to-Teensy Communication Modules
+
+Quality Assurance Tools
+
+Manual Control Tools
+
+Preset Behaviours
+
+CBLA Behaviours
+
+
+
 ## Python Functional Modules
 
 The Python scripts facilitate all communications among the Teensy devices. They can mainly be separated into three functional modules. Each module are encapsulated in ways that modifications of implementation details in one module will not affect another module, as long as all the required parameters are given correctly. 
@@ -70,6 +86,7 @@ Sub-classes: 	Behaviours.HardcodedBehaviours
 
 The _Behaviours_ module is where one can program how outputs parameters should be changed and how the input parameters can be used. In the base class `InteractiveCMD`, it prompts the user to enter the command that specify which Teensy to command and what are the changes in parameters. By overriding the `run()` function, one can modify the system's behaviours. In order to effect a change in parameters on a Teensy device, the _Behaviours_ module has to create a `command_object`. It basically has two parameters: the Teensy ID and a queue of change requests for that particular Teensy. To submit change requests to multiple Teensy devices, multiple instances of `command_object` must be created.  These `command_object`'s will then be stored in a queue, called `cmd_q`, within the _Behaviours_ module. Once all the desired commands are entered in the `cmd_q`, a `send_commands()` function can be invoked to send them to the _Teensy Manager_, which will then be sent to the Teensy devices. If all commands in the queue are destined for different Teensy devices, they can all be applied in parallel since one thread will be created to apply each of those commands. If multiple commands are destined to the same Teensy devices, those commands will be sent sequentially. If there are conflicts between the different commands (i.e. one command instructs Teensy to turn a LED on while the other instructs it to turn it off), the command happened later in the queue will be applied. 
 
+
   
 ## Graphical User Interface (GUI)
 
@@ -86,4 +103,3 @@ Description to be written
 * GUI tool for tuning of parameters
 * List of input and output parameters for the CBLA Test Bed
 * An unit testing script as a behaviours which allows the users to check if the hardware are connected correctly. 
-
