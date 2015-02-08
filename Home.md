@@ -40,7 +40,7 @@ CBLA Behaviours
 ## Hardware
 
 ### High-level Block Diagram
-
+![](https://github.com/tuzzer/CBLA-Test-Bed/blob/master/Hardware/Documentation/High-level%20Electronic%20Block%20Diagram.jpg)
 ### Wiring Diagram
 
 ### Modules
