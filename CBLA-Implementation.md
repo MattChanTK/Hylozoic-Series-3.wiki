@@ -1,6 +1,5 @@
 # Requirements
 
-***
 
 ## 1. CBLA Explores the state space the Correctly
 
@@ -32,6 +31,7 @@
 * Track state and action and observe steady-behaviours
 * Compare patterns between steady state to interaction
 * Compare patterns in different time window (morning, afternoon, night)
+
 
 # Adjustable Parameters
 
@@ -67,7 +67,31 @@
     - method: k-mean, ensemble SVM, decision tree, neural network
 
 * State-space Segmentation Method
+  - Oudeyer's method 
+    - generate a set of split values and split dimensions
+    - split according to the combination that yields the least within-group variance
+  - Modified Oudeyer's method
+    - generate a set of split values and split dimensions
+    - find the training errors of each group using the expert's prediction error
+    - split according to the combination that has low average training errors, high difference in training errors between groups, and high change in training errors before and after the split
+      - more parameters: the weights of each factor
+
+* CBLA Node - Command Interval
+
+* CBLA Node - Sampling Rate
+
+* CBLA Node - Derived Sensor Inputs
+  - mean
+    - window
+    - exclusion of outliers
+  - difference 
+    - window
+    - gap
 
 
+# New Features
 
-# Schedule
+* Inputs that triggered by neighbouring nodes
+  - combined sensor input values
+
+* More flexible way to construct derived inputs
