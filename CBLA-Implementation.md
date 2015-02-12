@@ -95,3 +95,6 @@
   - combined sensor input values
 
 * More flexible way to construct derived inputs
+
+* Adding cost of activation into the reward calculation
+  - subtract reward by a constant cost value associated with the action
