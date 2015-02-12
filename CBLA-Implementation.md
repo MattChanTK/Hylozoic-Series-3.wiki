@@ -1,6 +1,8 @@
 # Requirements
 
-## CBLA Explores the state space the Correctly
+***
+
+## 1. CBLA Explores the state space the Correctly
 
 * Prediction error over time graph
   - Prediction error should decrease over time
@@ -19,13 +21,13 @@
   - Then it decrease over time and cross over with the value curve of other action
 
 
-## Segmentation of State Space
+## 2. Segmentation of State Space
 
 * **Squared sum of deviation of points from the model**
   - For each expert, the sum of difference of all the points from the model will be computed
   - the sum of these computed value should decrease over time 
 
-## Pattern Emerges over time
+## 3. Pattern Emerges over time
 
 * Track state and action and observe steady-behaviours
 * Compare patterns between steady state to interaction
