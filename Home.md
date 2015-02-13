@@ -8,11 +8,6 @@ The main microcontroller used in the current version of the CBLA Test Bed is Tee
 
 There are mainly two types of software. The first type of software is the firmware. They are the software that get uploaded onto the Teensy. They are written in Arduino and C++ and compiled using the compiler bundled with the Teensyduino add-on. They perform low-level and local functions. These functions should continue to function even if the connection to the computer is severed. The firmware is mainly responsible for routines that require high update rates, such as controlling the timing pattern of the brightness of an LED. The second type of software is the Python script. They perform high-level functions such as coordinating all Teensy devices connected to the computer, controlling Teensy devices from the computer, and displaying sensor readings. To run those Python scripts, the software packages listed under _System Requirements_ must be installed and set up appropriately. 
 
-### Overall Network Architecture
-
-![Network Architecture Diagram](https://github.com/tuzzer/CBLA-Test-Bed/blob/master/Software/documentation/diagrams/Software%20Overall%20Network%20Architecture.png)
-
- 
 ###  System Requirements
 
 * [Python 3.3+](https://www.python.org/downloads/)
@@ -25,6 +20,20 @@ There are mainly two types of software. The first type of software is the firmwa
 * [Arduino IDE](http://www.arduino.cc/en/Main/Software) - only for programming the Teensy's firmware
 * [Teensyduino add-on](https://www.pjrc.com/teensy/td_download.html) - only for programming the Teensy's firmware
 
+
+### Overall Network Architecture
+
+![Network Architecture Diagram](https://github.com/tuzzer/CBLA-Test-Bed/blob/master/Software/documentation/diagrams/Software%20Overall%20Network%20Architecture.png)
+
+
+### Teensy Interface Block Diagram
+
+![Teensy Interface Block Diagram](https://raw.githubusercontent.com/tuzzer/CBLA-Test-Bed/master/Software/documentation/diagrams/Software%20Teensy%20Interface%20Block%20Diagram.png)
+
+
+### InteractiveCmd Block Diagram
+
+![InteractiveCmd Block Diagram](https://raw.githubusercontent.com/tuzzer/CBLA-Test-Bed/master/Software/documentation/diagrams/Software%20InteractiveCmd%20Block%20Diagram.png)
 
 ### Documentations
 
