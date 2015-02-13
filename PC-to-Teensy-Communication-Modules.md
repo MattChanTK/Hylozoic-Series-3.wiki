@@ -19,6 +19,11 @@ In the Teensy threads, each transfer consists of one packet, or 64 bytes, of dat
 To ensure that the correct messages are received by the Teensy devices, the first and last byte of each message will be the message signature. The message signature is basically two 8-bit random numbers generated at each transfer. The middle 62-bytes will be the message content, which is specified in the _System Parameters_ module. After sending the message, the Teensy thread will be waiting for a reply from the Teensy device. The reply message must contain the correct message signature. If an invalid message signature is received more than 5 times or if a timeout of 100ms is reached, an error message will be printed to the terminal and the Teensy thread will be terminated. The _Teensy Manager_ will then remove the dead Teensy thread from the list of active Teensy devices. Note that it is up to the _Behaviours_ modules to handle the disconnection of Teensy devices. 
 
 
+### Teensy Interface Block Diagram
+
+![Teensy Interface Block Diagram](https://raw.githubusercontent.com/tuzzer/CBLA-Test-Bed/master/Software/documentation/diagrams/Software%20Teensy%20Interface%20Block%20Diagram.png)
+
+
 
 ### System Parameters
 
@@ -46,3 +51,8 @@ Sub-classes: 	Behaviours.HardcodedBehaviours
 ```
 
 The _Behaviours_ module is where one can program how outputs parameters should be changed and how the input parameters can be used. In the base class `InteractiveCMD`, it prompts the user to enter the command that specify which Teensy to command and what are the changes in parameters. By overriding the `run()` function, one can modify the system's behaviours. In order to effect a change in parameters on a Teensy device, the _Behaviours_ module has to create a `command_object`. It basically has two parameters: the Teensy ID and a queue of change requests for that particular Teensy. To submit change requests to multiple Teensy devices, multiple instances of `command_object` must be created.  These `command_object`'s will then be stored in a queue, called `cmd_q`, within the _Behaviours_ module. Once all the desired commands are entered in the `cmd_q`, a `send_commands()` function can be invoked to send them to the _Teensy Manager_, which will then be sent to the Teensy devices. If all commands in the queue are destined for different Teensy devices, they can all be applied in parallel since one thread will be created to apply each of those commands. If multiple commands are destined to the same Teensy devices, those commands will be sent sequentially. If there are conflicts between the different commands (i.e. one command instructs Teensy to turn a LED on while the other instructs it to turn it off), the command happened later in the queue will be applied. 
+
+### InteractiveCmd Block Diagram
+
+![InteractiveCmd Block Diagram](https://raw.githubusercontent.com/tuzzer/CBLA-Test-Bed/master/Software/documentation/diagrams/Software%20InteractiveCmd%20Block%20Diagram.png)
+
