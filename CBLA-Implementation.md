@@ -1,7 +1,7 @@
 # Requirements
 
 
-## 1. CBLA Explores the state space the Correctly
+## 1. CBLA Explores the state space correctly
 
 * Prediction error over time graph
   - Prediction error should decrease over time
